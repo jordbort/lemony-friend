@@ -7,6 +7,7 @@ module.exports = {
         logMessage([`> sayOnlineTime(channel: '${channel}')`])
 
         const newFeatures = [
+            `Made !list name into an alternative command`,
             `Fixed bug regarding welcoming back users who were away`,
             `Migrated CLI setting 'playPCG' to be a channel configuration`,
             `Created CLI settings configuration 'useBttvEmotes' or 'bttv'`,
