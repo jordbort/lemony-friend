@@ -64,7 +64,7 @@ Each channel lemony_friend is in has a generic, unnamed counter, set to zero by 
 - `!count reset` to set the counter back to zero, and remove its custom name.
 
 ## List 🍋️
-Each channel lemony_friend is in has a generic, unnamed list, empty by default. Items in the list are stored in a numbered order, but can also be used for unordered items as well. Mods, VIPs, and the channel owner are able to update and re-order the list's contents. Here is a list of commands you can use:
+Each channel lemony_friend is in has a generic, unnamed list, empty by default. Items in the list are stored in a numbered order, but can also be used for unordered items as well. Mods, VIPs, and the channel owner are able to update and re-order the list's contents. Using `!list` can be substituted with the name of the list (still with the exclamation point) and used as a command. Here is a list of commands you can use:
 - `!list` - Check the stream's list.
 - `!list help` - Return all methods available to the user (mods, VIPs, and channel owners have more options).
 - `!list <number>` - Recall a specific item from the list by its number.
@@ -76,7 +76,7 @@ Each channel lemony_friend is in has a generic, unnamed list, empty by default. 
 - `!list delete <number>` - Delete a specific item from the list, shifting the items after it back by one. Only available to mods, VIPs, and the channel owner.
 - `!list swap <number1> <number2>` (or - `!list switch <number1> <number2>`) - Have two items trade positions in the list, where `<number1>` and `<number2>` are the current positions of the items to swap. Only available to mods, VIPs, and the channel owner.
 - `!list move <number1> <number2>` - Move one item into a new position in the list, where `<number1>` is its current position, and `<number2>` is the new position you'd like it to be in. All items in between those positions will shift their positions accordingly. Only available to mods, VIPs, and the channel owner.
-- `!list name <...>` - Give the list's name a descriptive title other than its generic one, or with no name to return the list's name back to its default. Only available to mods, VIPs, and the channel owner.
+- `!list name <...>` - Give the list's name a descriptive title other than its generic one, or with no name to return the list's name back to its default. Only available to mods, VIPs, and the channel owner. Giving the list a name allows it to be used as an alternative command for `!list`. In case the list name is multiple words long, the alternative command does not use spaces.
 - `!list clear` - Delete all the contents of the list (keeps the list's name). Only available to mods, VIPs, and the channel owner.
 - `!list reset` - Delete all the contents of the list, and clear the list's name. Only available to mods, VIPs, and the channel owner.
 
