@@ -1,6 +1,6 @@
 const DEV = process.env.DEV
 
-const { lemCmds } = require(`../data`)
+const { lemonyFresh, lemCmds } = require(`../data`)
 const { getMemoryUsage, logMessage } = require(`../utils`)
 
 const useList = require(`./list`)
@@ -230,11 +230,15 @@ const devCommands = {
 }
 
 module.exports = function useCommand(props) {
-    const { message, username, command } = props
+    const { message, username, command, channel } = props
+
     if (message.startsWith(`!`)) {
         if (command in commands) {
             logMessage([`MATCHED COMMAND:`, command, `[Function: ${commands[command].name}]`])
             commands[command](props)
+            return true
+        } else if (lemonyFresh[channel].list[0] && command === `!${lemonyFresh[channel].list[0].toLowerCase().replace(/\s/g, ``)}`) {
+            useList(props)
             return true
         } else if (!/.+lemon/i.test(command) && !(command in lemCmds) && !(command in devCommands)) {
             logMessage([`COMMAND NOT RECOGNIZED`])
