@@ -122,7 +122,7 @@ module.exports = {
         const positiveEmote = getContextEmote(`positive`, channel)
         const neutralEmote = getContextEmote(`neutral`, channel)
         if (!args[1]) {
-            bot.say(chatroom, `Hey ${userNickname}, say "!lemcmd <command_name> <command_response>..." to add/edit a command, or say "!lemcmd delete <command_name>" to delete a command. You can also use !lemcmds to view all of them! ${neutralEmote}`)
+            bot.say(chatroom, `Hey ${userNickname}, say "!lemcmd <command_name> <command_response>..." to add/edit a command, or say "!lemcmd check/delete <command_name>" to check/delete a command. You can also use !lemcmds to view all of them! ${neutralEmote}`)
             return
         }
 
@@ -183,11 +183,17 @@ module.exports = {
     },
     useLemCmd(props) {
         const { bot, chatroom, command, currentTime } = props
-        lemCmds[command].uses++
-        lemCmds[command].lastUsedDate = currentTime
-        logMessage([`> useLemCmd(command: ${command}, origin: '${lemCmds[command].origin}', createdBy: '${lemCmds[command].createdBy}', uses: ${lemCmds[command].uses})`])
 
-        const response = applyVariables(lemCmds[command].response, props)
-        bot.say(chatroom, response)
+        if (command in lemCmds) {
+            lemCmds[command].uses++
+            lemCmds[command].lastUsedDate = currentTime
+            logMessage([`> useLemCmd(command: ${command}, origin: '${lemCmds[command].origin}', createdBy: '${lemCmds[command].createdBy}', uses: ${lemCmds[command].uses})`])
+
+            const response = applyVariables(lemCmds[command].response, props)
+            bot.say(chatroom, response)
+            return true
+        }
+
+        return false
     }
 }

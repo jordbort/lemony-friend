@@ -273,10 +273,7 @@ module.exports = {
         if (hangmanListener(props)) { return }
 
         // Check for lemonCommand
-        if (command in lemCmds) {
-            useLemCmd(props)
-            return
-        }
+        if (useLemCmd(props)) { return }
 
         // Listening for a message to be repeated by at least two other users
         lemonyFresh[channel].timers.streak.listening ? streakListener(props) : logMessage([`> checkStreak must wait for 'streak' cooldown`])
