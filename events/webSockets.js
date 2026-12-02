@@ -64,7 +64,7 @@ function handleMessage(bot, channel, event) {
             handleRevocation(channel, message)
             break
         default:
-            logMessage([`* '${channel}' ${message.message_type} is not a recognized message type`])
+            logMessage([`* '${channel}' ${message.metadata.message_type} is not a recognized message type`])
             console.log(message)
     }
 }
