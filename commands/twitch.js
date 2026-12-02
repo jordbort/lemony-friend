@@ -1345,7 +1345,7 @@ module.exports = {
             .filter(emote => !settings.globalEmotes.twitch.includes(emote))
 
         settings.globalEmotes.twitch.push(...newTwitchEmotes)
-        await logMessage([`-> Found ${pluralize(newTwitchEmotes.length, `new Twitch global emote`, `new Twitch global emotes`)}`])
+        await logMessage([`-> Found ${pluralize(newTwitchEmotes.length, `new Twitch global emote`, `new Twitch global emotes`)}${newTwitchEmotes.length ? `: ${newTwitchEmotes.join(`, `)}` : ``}`])
     },
     async getStreamTwitchEmotes(channel) {
         await logMessage([`> getStreamTwitchEmotes(channel: '${channel}')`])
