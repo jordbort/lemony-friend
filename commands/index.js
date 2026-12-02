@@ -161,6 +161,7 @@ const commands = {
     '!dadjoke': getDadJoke,
 
     '!pokemon': getPokemon,
+    '!pkmn': getPokemon,
     '!ability': getPokemonAbility,
 
     '!define': getDefinition,
