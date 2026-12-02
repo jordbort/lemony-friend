@@ -255,10 +255,7 @@ module.exports = {
         if (tags[`msg-id`] === `highlighted-message`) { logMessage([`This was a highlighted message`]) }
 
         // Check user's first message in a given channel
-        if (tags[`first-msg`]) {
-            handleNewChatter(props)
-            return
-        }
+        if (tags[`first-msg`]) { handleNewChatter(props) }
 
         // Commands listener
         if (useCommand(props)) { return }
