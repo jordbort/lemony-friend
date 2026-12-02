@@ -94,8 +94,8 @@ module.exports = {
         return randomUser
     },
     getRandomChannelMessage(user) {
-        logMessage([`> getRandomChannelMessage(user: '${user.displayName}')`])
         const channel = chooseFrom(Object.keys(user.channels))
+        logMessage([`> getRandomChannelMessage(user: '${user.displayName}', channel: '${channel}')`])
         const randomMessage = user.channels[channel].lastMessage
         return randomMessage
     },
