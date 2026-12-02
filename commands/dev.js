@@ -251,6 +251,7 @@ module.exports = {
         const emptyUsers = Object.keys(users).filter(user => !users[user].nickname && !users[user].lemons && !users[user].hangmanWins && !Object.keys(users[user].channels).length)
         const emote = emptyUsers.length ? getContextEmote(`negative`, channel) : getContextEmote(`positive`, channel)
         const reply = `There ${emptyUsers.length === 1 ? `is` : `are`} ${pluralize(emptyUsers.length, `empty user`, `empty users`)}! ${emote}`
+        if (emptyUsers.length) { logMessage([`Empty users: ${emptyUsers.join(`, `)}`]) }
         bot.say(chatroom, reply)
     },
     deleteEmptyUsers(props) {
