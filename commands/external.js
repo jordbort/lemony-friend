@@ -267,12 +267,7 @@ module.exports = {
 
         // Special cases
         if (abilityName === `as-one`) {
-            const message = `Combines Unnerve (Makes the foe nervous and unable to eat Berries) and Chilling Neigh (Boosts Attack after knocking out a Pokémon)/Grim Neigh (Boosts Special Attack after knocking out a Pokémon).`
-            bot.say(chatroom, message)
-            return
-        }
-        if (abilityName === `forewarn`) {
-            const message = `When this Pokémon enters battle, it reveals the move with the highest base power known by any opposing Pokémon to all participating trainers. In the event of a tie, one is chosen at random. Moves without a listed base power are assigned one as follows: One-hit KO moves (160), Counter moves (120), Variable power or set damage (80), Any such move not listed (0).`
+            const message = `"As One": Combines Unnerve (Makes the foe nervous and unable to eat Berries) and Chilling Neigh (Boosts Attack after knocking out a Pokémon)/Grim Neigh (Boosts Special Attack after knocking out a Pokémon).`
             bot.say(chatroom, message)
             return
         }
@@ -286,7 +281,11 @@ module.exports = {
             }
             const data = await response.json()
 
-            const message = data.effect_entries.filter(el => el.language.name === `en`)[0].effect.replace(/\n+/g, ` `).replace(/\s+/g, ` `)
+            const name = data.names.filter(obj => obj.language.name === `en`)[0].name
+            const description = data.effect_entries.filter(obj => obj.language.name === `en`)[0].effect.replace(/\n/g, ` `).replace(/\s+/g, ` `)
+            const shortDescription = data.effect_entries.filter(obj => obj.language.name === `en`)[0].short_effect.replace(/\n/g, ` `).replace(/\s+/g, ` `)
+
+            const message = `"${name}": ${name.length + description.length > 496 ? shortDescription : description}`
             bot.say(chatroom, message)
         } catch (err) {
             await logMessage([`getPokemonAbility ${err}`])
@@ -314,13 +313,14 @@ module.exports = {
 
             const name = data.names.filter(obj => obj.language.name === `en`)[0].name
             const description = data.effect_entries.filter(obj => obj.language.name === `en`)[0].effect.replace(/\n/g, ` `).replace(/\s+/g, ` `)
+            const shortDescription = data.effect_entries.filter(obj => obj.language.name === `en`)[0].short_effect.replace(/\n/g, ` `).replace(/\s+/g, ` `)
             const moveType = data.type.name
             const damageClass = data.damage_class.name
             const basePower = data.power || 0
             const accuracy = data.accuracy
             const powerPoints = data.pp
 
-            const message = `${name}: ${description} Type: ${moveType}, Class: ${damageClass}, Base damage: ${basePower}, Accuracy: ${accuracy}%, PP: ${powerPoints}`
+            const message = `"${name}": ${description.length > 200 ? shortDescription : description} Type: ${moveType}, Class: ${damageClass}, Base damage: ${basePower}, ${accuracy ? `Accuracy: ${accuracy}%, ` : ``}PP: ${powerPoints}`
             bot.say(chatroom, message)
         } catch (err) {
             await logMessage([`getPokemonMove ${err}`])
