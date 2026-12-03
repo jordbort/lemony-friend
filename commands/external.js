@@ -153,7 +153,7 @@ module.exports = {
         await logMessage([`> getPokemon(chatroom: ${chatroom}, pokemon: ${pokemon})`])
 
         if (!pokemon) {
-            await logMessage([`-> No Pokemon provided`])
+            await logMessage([`-> No Pokemon name provided`])
             return
         }
 
@@ -261,18 +261,18 @@ module.exports = {
 
         await logMessage([`> getPokemonAbility(chatroom: ${chatroom}, abilityName: '${abilityName}')`])
         if (!abilityName) {
-            await logMessage([`-> No ability provided`])
+            await logMessage([`-> No Pokemon ability name provided`])
             return
         }
 
         // Special cases
         if (abilityName === `as-one`) {
-            const message = `Combines Unnerve (Makes the foe nervous and unable to eat Berries) and Chilling Neigh (Boosts Attack after knocking out a Pokémon)/Grim Neigh (Boosts Special Attack after knocking out a Pokémon)`
+            const message = `Combines Unnerve (Makes the foe nervous and unable to eat Berries) and Chilling Neigh (Boosts Attack after knocking out a Pokémon)/Grim Neigh (Boosts Special Attack after knocking out a Pokémon).`
             bot.say(chatroom, message)
             return
         }
         if (abilityName === `forewarn`) {
-            const message = `When this Pokémon enters battle, it reveals the move with the highest base power known by any opposing Pokémon to all participating trainers. In the event of a tie, one is chosen at random. Moves without a listed base power are assigned one as follows: One-hit KO moves (160), Counter moves (120), Variable power or set damage (80), Any such move not listed (0)`
+            const message = `When this Pokémon enters battle, it reveals the move with the highest base power known by any opposing Pokémon to all participating trainers. In the event of a tie, one is chosen at random. Moves without a listed base power are assigned one as follows: One-hit KO moves (160), Counter moves (120), Variable power or set damage (80), Any such move not listed (0).`
             bot.say(chatroom, message)
             return
         }
@@ -284,18 +284,10 @@ module.exports = {
                 bot.say(chatroom, `Ability "${args.join(` `)}" not found! ${negativeEmote}`)
                 return
             }
-
             const data = await response.json()
-            if (data.effect_entries.length) {
-                const message = data.effect_entries.filter(el => el.language.name === `en`)[0].effect.replace(/\n+/g, ` `).replace(/ +/g, ` `)
-                bot.say(chatroom, message)
-            } else {
-                await logMessage([`-> No effect entries for`, args.join(` `), data.flavor_text_entries.length, `total flavor text entries`])
-                if (data.flavor_text_entries.length) {
-                    const message = data.flavor_text_entries.filter(el => el.language.name === `en`)[0].flavor_text.replace(/\n+/g, ` `).replace(/ +/g, ` `)
-                    bot.say(chatroom, message)
-                }
-            }
+
+            const message = data.effect_entries.filter(el => el.language.name === `en`)[0].effect.replace(/\n+/g, ` `).replace(/\s+/g, ` `)
+            bot.say(chatroom, message)
         } catch (err) {
             await logMessage([`getPokemonAbility ${err}`])
         }
