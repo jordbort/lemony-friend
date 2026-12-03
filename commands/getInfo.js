@@ -9,6 +9,7 @@ module.exports = {
         const newFeatures = [
             `Allowed first-time chatters to use commands`,
             `Added !pkmn as an alias for !pokemon`,
+            `Added new command !move for Pokémon move descriptions`,
             `Made !list name into an alternative command`,
             `Fixed bug regarding welcoming back users who were away`,
             `Migrated CLI setting 'playPCG' to be a channel configuration`,

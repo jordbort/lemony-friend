@@ -292,6 +292,40 @@ module.exports = {
             await logMessage([`getPokemonAbility ${err}`])
         }
     },
+    async getPokemonMove(props) {
+        const { bot, chatroom, args, channel } = props
+        const moveName = args.join(`-`).toLowerCase().replace(/[\\{`}%^|']/g, ``)
+        const negativeEmote = getContextEmote(`negative`, channel)
+
+        await logMessage([`> getPokemonMove(chatroom: ${chatroom}, moveName: '${moveName}')`])
+        if (!moveName) {
+            await logMessage([`-> No Pokemon move name provided`])
+            return
+        }
+
+        try {
+            const response = await fetch(`https://pokeapi.co/api/v2/move/${moveName}`)
+            if (response.status !== 200) {
+                await logMessage([`-> ${response.status}: ${response.statusText}`])
+                bot.say(chatroom, `Pokémon move "${args.join(` `)}" not found! ${negativeEmote}`)
+                return
+            }
+            const data = await response.json()
+
+            const name = data.names.filter(obj => obj.language.name === `en`)[0].name
+            const description = data.effect_entries.filter(obj => obj.language.name === `en`)[0].effect.replace(/\n/g, ` `).replace(/\s+/g, ` `)
+            const moveType = data.type.name
+            const damageClass = data.damage_class.name
+            const basePower = data.power || 0
+            const accuracy = data.accuracy
+            const powerPoints = data.pp
+
+            const message = `${name}: ${description} Type: ${moveType}, Class: ${damageClass}, Base damage: ${basePower}, Accuracy: ${accuracy}%, PP: ${powerPoints}`
+            bot.say(chatroom, message)
+        } catch (err) {
+            await logMessage([`getPokemonMove ${err}`])
+        }
+    },
     async getUrbanDictionaryDefinition(props) {
         const { bot, chatroom, args, channel } = props
         const query = args.join(` `)

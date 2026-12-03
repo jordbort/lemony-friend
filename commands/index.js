@@ -20,7 +20,7 @@ const { manageHangman, joinHangman } = require(`../patterns/hangman`)
 const { playBlackjack, hit, split, doubleDown, stay } = require(`./blackjack`)
 const { insultUser, manageVerbs, manageNouns, manageAdjectives } = require(`./insult`)
 const { getLastMessage, getMessageCount, sayOnlineTime, sayFriends, getColor, getLemons } = require(`./getInfo`)
-const { getDadJoke, getPokemon, getDefinition, getPokemonAbility, getUrbanDictionaryDefinition } = require(`./external`)
+const { getDadJoke, getPokemon, getDefinition, getPokemonAbility, getPokemonMove, getUrbanDictionaryDefinition } = require(`./external`)
 const { sayGoodnight, handleGreet, chant, handleRaid, setAway, yell, makeMultiTwitchLink, tiny, bold, cursive, doubleStruck } = require(`./conversation`)
 const { handleShoutout, getBotToken, makeAnnouncement, authorizeToken, banUsers, startPoll, endPoll, updateStreamGame, updateStreamTitle, checkToken, getFollowDuration } = require(`./twitch`)
 const {
@@ -163,6 +163,7 @@ const commands = {
     '!pokemon': getPokemon,
     '!pkmn': getPokemon,
     '!ability': getPokemonAbility,
+    '!move': getPokemonMove,
 
     '!define': getDefinition,
     '!definition': getDefinition,
