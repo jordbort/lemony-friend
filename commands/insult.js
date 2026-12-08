@@ -15,7 +15,7 @@ const addVerbSuffix = (verb, suffix) => suffix === `s`
         : /y$/i.test(verb)
             ? `${verb.substring(0, verb.length - 1)}ie${suffix}`
             : `${verb}${suffix}`
-    : /[aeiou][^aeiouwxy]$/i.test(verb)
+    : /[^aeiou][aeiou][^aeiouwxy]$/i.test(verb)
         ? verb[verb.length - 3] === verb[verb.length - 2]
             ? `${verb}${suffix}`
             : `${verb}${verb[verb.length - 1]}${suffix}`
