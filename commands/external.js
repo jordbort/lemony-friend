@@ -312,8 +312,9 @@ module.exports = {
             const data = await response.json()
 
             const name = data.names.filter(obj => obj.language.name === `en`)[0].name
-            const description = data.effect_entries.filter(obj => obj.language.name === `en`)[0].effect.replace(/\n/g, ` `).replace(/\s+/g, ` `)
-            const shortDescription = data.effect_entries.filter(obj => obj.language.name === `en`)[0].short_effect.replace(/\n/g, ` `).replace(/\s+/g, ` `)
+            const description = data.effect_entries.filter(obj => obj.language.name === `en`)[0]?.effect.replace(/\n/g, ` `).replace(/\s+/g, ` `)
+                || data.flavor_text_entries.filter(obj => obj.language.name === `en`)[0]?.flavor_text.replace(/\n/g, ` `).replace(/\s+/g, ` `)
+                || `No description available.`
             const moveType = data.type.name
             const damageClass = data.damage_class.name
             const basePower = data.power || 0
