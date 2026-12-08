@@ -320,8 +320,9 @@ module.exports = {
             const basePower = data.power || 0
             const accuracy = data.accuracy
             const powerPoints = data.pp
+            const effectChance = data.effect_chance
 
-            const message = `"${name}": ${description.length > 200 ? shortDescription : description} Type: ${moveType}, Class: ${damageClass}, Base damage: ${basePower}, ${accuracy ? `Accuracy: ${accuracy}%, ` : ``}PP: ${powerPoints}`
+            const message = `"${name}": ${description} Type: ${moveType}, Class: ${damageClass}, Base damage: ${basePower}, ${accuracy ? `Accuracy: ${accuracy}%, ` : ``}PP: ${powerPoints}${effectChance ? `, Status effect chance: ${effectChance}%` : ``}`
             bot.say(chatroom, message)
         } catch (err) {
             await logMessage([`getPokemonMove ${err}`])
