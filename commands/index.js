@@ -164,6 +164,7 @@ const commands = {
     '!pkmn': getPokemon,
     '!ability': getPokemonAbility,
     '!move': getPokemonMove,
+    '!pkmove': getPokemonMove,
 
     '!define': getDefinition,
     '!definition': getDefinition,
