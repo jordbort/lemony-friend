@@ -7,6 +7,7 @@ module.exports = {
         logMessage([`> sayOnlineTime(channel: '${channel}')`])
 
         const newFeatures = [
+            `Fixed issue with !move command, and added !pkmove alias`,
             `Fixed bug with message pyramid detection`,
             `Allowed first-time chatters to use commands`,
             `Added !pkmn as an alias for !pokemon`,
