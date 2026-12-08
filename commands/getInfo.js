@@ -7,15 +7,11 @@ module.exports = {
         logMessage([`> sayOnlineTime(channel: '${channel}')`])
 
         const newFeatures = [
+            `Fixed bug with message pyramid detection`,
             `Allowed first-time chatters to use commands`,
             `Added !pkmn as an alias for !pokemon`,
             `Added new command !move for Pokémon move descriptions`,
             `Made !list name into an alternative command`,
-            `Fixed bug regarding welcoming back users who were away`,
-            `Migrated CLI setting 'playPCG' to be a channel configuration`,
-            `Created CLI settings configuration 'useBttvEmotes' or 'bttv'`,
-            `You can no longer steal all of the bot's lemons at once`,
-            `Allowed for smart quotes in lemon command variables`
         ]
 
         const timeOptions = {
