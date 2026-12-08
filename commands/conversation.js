@@ -596,26 +596,31 @@ module.exports = {
                 const positiveEmote = getContextEmote(`positive`, channel)
                 bot.say(chatroom, `Congrats on your ${userChannel.pyramidMaxCount}-length ${userChannel.pyramidWord} pyramid, ${userNickname}! ${positiveEmote}`)
             }
+            // Reset
             userChannel.pyramidWord = ``
             userChannel.pyramidCount = 1
             userChannel.pyramidMaxCount = 0
             userChannel.pyramidAscending = true
         } else if (arr.length === userChannel.pyramidCount && arr.filter(el => el === userChannel.pyramidWord).length === userChannel.pyramidCount) {
             // Successful next step in pyramid, expect next count
-            userChannel.pyramidAscending
-                ? userChannel.pyramidCount++
-                : userChannel.pyramidCount--
+            userChannel.pyramidAscending ? userChannel.pyramidCount++ : userChannel.pyramidCount--
         } else if (arr.length === userChannel.pyramidCount - 2 && arr.filter(el => el === userChannel.pyramidWord).length === 1) {
-            // Reset - Pyramid too short
+            // Reset - Pyramid is too short (2-length)
             userChannel.pyramidWord = ``
             userChannel.pyramidCount = 1
             userChannel.pyramidMaxCount = 0
             userChannel.pyramidAscending = true
         } else if (userChannel.pyramidAscending && arr.length === userChannel.pyramidCount - 2 && arr.filter(el => el === userChannel.pyramidWord).length === userChannel.pyramidCount - 2) {
-            // Pyramid is now going down
+            // Pyramid is now going down instead
             userChannel.pyramidAscending = false
             userChannel.pyramidMaxCount = userChannel.pyramidCount - 1
             userChannel.pyramidCount -= 3
+        } else if (userChannel.pyramidWord && arr.length === 1) {
+            // Reset - Different pyramid possibly starting
+            userChannel.pyramidWord = arr[0]
+            userChannel.pyramidCount = 2
+            userChannel.pyramidMaxCount = 0
+            userChannel.pyramidAscending = true
         } else if (userChannel.pyramidWord) {
             // Reset - Pyramid aborted
             userChannel.pyramidWord = ``
