@@ -293,7 +293,7 @@ module.exports = {
     },
     async getPokemonMove(props) {
         const { bot, chatroom, args, channel } = props
-        const moveName = args.join(`-`).toLowerCase().replace(/[\\{`}%^|']/g, ``)
+        const moveName = args.join(`-`).toLowerCase().replace(/^z-/, ``).replace(/[\\{`}%^|']/g, ``)
         const negativeEmote = getContextEmote(`negative`, channel)
 
         await logMessage([`> getPokemonMove(chatroom: ${chatroom}, moveName: '${moveName}')`])
