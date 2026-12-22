@@ -7,6 +7,7 @@ module.exports = {
         logMessage([`> sayOnlineTime(channel: '${channel}')`])
 
         const newFeatures = [
+            `Added CLI channel configuration "sayBanMessage"`,
             `Fixed issue with !move command, and added !pkmove alias`,
             `Fixed bug with message pyramid detection`,
             `Allowed first-time chatters to use commands`,

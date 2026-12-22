@@ -153,9 +153,13 @@ By default, lemony_friend posts a random message in chat after another chatter's
 
 By default, lemony_friend thanks users by name for following the channel. Use this command to choose whether followers are thanked anonymously.
 
+- `cli channel sayBanMessage` or `cli c sbm` (boolean)
+
+Use this command to control whether or not lemony_friend will post a message in chat after auto-banning a first-time chatter.
+
 - `cli channel playPCG` or `cli c pcg` (boolean)
 
-Use this command to control whether or not Lemony_friend will attempt to catch a Pokémon in a channel where PokemonCommunityGame makes an announcement.
+Use this command to control whether or not lemony_friend will attempt to catch a Pokémon in a channel where PokemonCommunityGame makes an announcement.
 
 - `cli channel subRaidMessage` or `cli c srm` (string)
 

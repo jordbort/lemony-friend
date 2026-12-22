@@ -1306,10 +1306,6 @@ module.exports = {
         const accessToken = lemonyFresh[channel].accessToken
         const refreshToken = lemonyFresh[channel].refreshToken
 
-        const byeEmote = getContextEmote(`bye`, channel)
-        const negativeEmote = getContextEmote(`negative`, channel)
-        const dumbEmote = getContextEmote(`dumb`, channel)
-
         // Stop if the channel doesn't have an access token
         if (!accessToken || !refreshToken) {
             await logMessage([`-> ${channel} has no access token, can't autoban user '${username}'`])
@@ -1323,11 +1319,15 @@ module.exports = {
 
         if (success) {
             delete users[username]
-            const reply = `Begone, spammer! ${byeEmote}`
-            bot.say(chatroom, reply)
+            if (lemonyFresh[channel].sayBanMessage) {
+                const byeEmote = getContextEmote(`bye`, channel)
+                bot.say(chatroom, `Begone, spammer! ${byeEmote}`)
+            }
         } else if (success === null) {
+            const negativeEmote = getContextEmote(`negative`, channel)
             bot.say(chatroom, `Failed to autoban user! ${negativeEmote} Please update ${channelNickname}'s credentials by using !access again!`)
         } else {
+            const dumbEmote = getContextEmote(`dumb`, channel)
             bot.say(chatroom, `Failed to autoban user! ${dumbEmote}`)
         }
     },
