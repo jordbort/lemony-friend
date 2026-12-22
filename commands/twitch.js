@@ -88,7 +88,7 @@ async function apiGetTwitchUser(username, attempt = 1) {
             return twitchData.data[0]
         } else {
             if (response.status === 401) {
-                if (attempt < 3) {
+                if (attempt < 2) {
                     const retry = await apiGetTwitchAppAccessToken()
                     if (retry) {
                         attempt++
@@ -126,7 +126,7 @@ async function apiGetTwitchChannel(broadcasterId, attempt = 1) {
             return twitchData.data[0]
         } else {
             if (response.status === 401) {
-                if (attempt < 3) {
+                if (attempt < 2) {
                     const retry = await apiGetTwitchAppAccessToken()
                     if (retry) {
                         attempt++
@@ -167,7 +167,7 @@ async function apiUpdateTwitchChannel(channel, requestBody, attempt = 1) {
         if (response.status !== 204) {
             const twitchData = await response.json()
             if (response.status === 401 && twitchData.message === `Invalid OAuth token`) {
-                if (attempt < 3) {
+                if (attempt < 2) {
                     const retry = await apiRefreshToken(channel, streamer.refreshToken)
                     if (retry) {
                         attempt++
@@ -218,7 +218,7 @@ async function apiGetGame(query, attempt = 1) {
                 : (await logMessage([`-> No game found`]), null)
         } else {
             if (response.status === 401) {
-                if (attempt < 3) {
+                if (attempt < 2) {
                     // await logMessage([`-> Failed to get game info, getting new app access token...`])
                     const retry = await apiGetTwitchAppAccessToken()
                     if (retry) {
@@ -296,7 +296,7 @@ async function apiGetTokenScope(channel, attempt = 1) {
             return twitchData.scopes
         } else {
             if (response.status === 401 && twitchData.message === `invalid access token`) {
-                if (attempt < 3) {
+                if (attempt < 2) {
                     const retry = await apiRefreshToken(channel, streamer.refreshToken)
                     if (retry) {
                         attempt++
@@ -353,7 +353,7 @@ async function apiCreateEventSub(userId, type, version, attempt = 1) {
 
         if (response.status !== 202) {
             if (response.status === 401) {
-                if (attempt < 3) {
+                if (attempt < 2) {
                     const retry = await apiGetTwitchAppAccessToken()
                     if (retry) {
                         attempt++
@@ -393,7 +393,7 @@ async function apiGetEventSubs(userId = null, attempt = 1) {
             return twitchData
         } else {
             if (response.status === 401) {
-                if (attempt < 3) {
+                if (attempt < 2) {
                     const retry = await apiGetTwitchAppAccessToken()
                     if (retry) {
                         attempt++
@@ -429,7 +429,7 @@ async function apiDeleteEventSub(id, type, status, attempt = 1) {
 
         if (response.status !== 204) {
             if (response.status === 401) {
-                if (attempt < 3) {
+                if (attempt < 2) {
                     const retry = await apiGetTwitchAppAccessToken()
                     if (retry) {
                         attempt++
@@ -523,7 +523,7 @@ async function apiShoutOut(fromId, toId, moderatorName, moderatorId, accessToken
         if (response.status === 204) {
             await logMessage([`-> Shoutout posted successfully!`])
         } else {
-            if (attempt < 3) {
+            if (attempt < 2) {
                 if (response.status === 401) {
                     const retry = await apiRefreshToken(moderatorName, refreshToken)
                     if (retry) {
@@ -570,7 +570,7 @@ async function apiPostAnnouncement(channel, broadcasterId, moderatorId, moderato
         if (response.status === 204) {
             return true
         } else {
-            if (attempt < 3) {
+            if (attempt < 2) {
                 if (response.status === 401) {
                     const retry = await apiRefreshToken(moderatorName, refreshToken)
                     if (retry) {
@@ -624,7 +624,7 @@ async function apiStartPoll(channel, broadcasterId, title, arrChoices, duration,
             return true
         } else {
             if (response.status === 401) {
-                if (attempt < 3) {
+                if (attempt < 2) {
                     const retry = await apiRefreshToken(channel, refreshToken)
                     if (retry) {
                         attempt++
@@ -667,7 +667,7 @@ async function apiEndPoll(channel, broadcasterId, pollId, status, accessToken, r
             return true
         } else {
             if (response.status === 401) {
-                if (attempt < 3) {
+                if (attempt < 2) {
                     const retry = await apiRefreshToken(channel, refreshToken)
                     if (retry) {
                         attempt++
@@ -730,7 +730,7 @@ async function apiBanUsers(broadcasterId, moderatorName, moderatorId, arrUsers, 
                 alreadyBanned.push(userToBan)
             } else {
                 if (response.status === 401) {
-                    if (attempt < 3) {
+                    if (attempt < 2) {
                         const retry = await apiRefreshToken(moderatorName, refreshToken)
                         if (retry) {
                             attempt++
@@ -773,7 +773,7 @@ async function apiGetStreamTwitchEmotes(broadcasterId, attempt = 1) {
             return twitchData.data
         } else {
             if (response.status === 401) {
-                if (attempt < 3) {
+                if (attempt < 2) {
                     const retry = await apiGetTwitchAppAccessToken()
                     if (retry) {
                         attempt++
@@ -811,7 +811,7 @@ async function apiGetGlobalTwitchEmotes(attempt = 1) {
             return twitchData.data
         } else {
             if (response.status === 401) {
-                if (attempt < 3) {
+                if (attempt < 2) {
                     const retry = await apiGetTwitchAppAccessToken()
                     if (retry) {
                         attempt++
@@ -852,7 +852,7 @@ async function apiGetFollowerData(broadcasterId, userId, attempt = 1) {
             return twitchData.data[0]
         } else {
             if (response.status === 401) {
-                if (attempt < 3) {
+                if (attempt < 2) {
                     const retry = await apiRefreshToken(channel, lemonyFresh[channel].refreshToken)
                     if (retry) {
                         attempt++
